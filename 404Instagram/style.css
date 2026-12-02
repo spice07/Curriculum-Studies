@@ -13,6 +13,30 @@ html, body {
     font-family: Arial, "Noto Sans JP", sans-serif;
 }
 
+/* 他バージョンへのリンク */
+.version-link {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 12px;
+    text-decoration: none;
+
+    z-index: 1000;
+    transition: background 0.2s;
+}
+
+.version-link:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+/* 本体*/
 .instagram-post {
     width: 100%;
     max-width: 750px;
