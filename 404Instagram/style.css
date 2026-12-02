@@ -13,29 +13,6 @@ html, body {
     font-family: Arial, "Noto Sans JP", sans-serif;
 }
 
-/* 他バージョンへのリンク */
-.version-link {
-    position: fixed;
-    right: 15px;
-    bottom: 15px;
-
-    padding: 8px 14px;
-    border-radius: 20px;
-
-    background: rgba(0, 0, 0, 0.65);
-    color: white;
-
-    font-size: 12px;
-    text-decoration: none;
-
-    z-index: 1000;
-    transition: background 0.2s;
-}
-
-.version-link:hover {
-    background: rgba(0, 0, 0, 0.85);
-}
-
 /* 本体*/
 .instagram-post {
     width: 100%;
@@ -291,4 +268,25 @@ html, body {
         padding: 5px 15px 12px;
         font-size: clamp(13px, 2.2vh, 17px);
     }
+}
+
+/* 他バージョンへのリンク */
+a.version-link {
+    position: fixed !important;
+    top: auto !important;
+    left: auto !important;
+    right: 15px !important;
+    bottom: 15px !important;
+
+    display: block;
+    padding: 8px 14px;
+
+    background: rgba(0, 0, 0, 0.55) !important;
+    color: white !important;
+
+    border-radius: 20px;
+    font-size: 13px;
+    text-decoration: none !important;
+
+    z-index: 9999;
 }
