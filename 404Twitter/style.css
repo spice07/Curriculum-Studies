@@ -14,7 +14,7 @@ body {
 /* 投稿全体 */
 .post {
     width: 100%;
-    max-width: 600px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 12px 16px;
     border-bottom: 1px solid #eff3f4;
@@ -158,42 +158,28 @@ body {
     cursor: pointer;
     user-select: none;
 }
+/* 標準 */
+.photos img {
+    aspect-ratio: 1 / 0.9;
+}
 
-/* スマホ対応 */
+/* タブレット・小型PC */
+@media (max-width: 900px) {
+    .photos img {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* スマホ */
 @media (max-width: 600px) {
-    .post {
-        padding: 12px;
+    .photos img {
+        aspect-ratio: 1 / 1.15;
     }
+}
 
-    .profile-icon {
-        width: 40px;
-        height: 40px;
-    }
-
-    .user-name {
-        font-size: 14px;
-    }
-
-    .user-id,
-    .post-time {
-        font-size: 12px;
-    }
-
-    .post-text {
-        margin-left: 50px;
-        font-size: 14px;
-    }
-
-    .photos {
-        margin-left: 50px;
-    }
-
-    .post-actions {
-        margin-left: 50px;
-    }
-
-    .action {
-        gap: 3px;
-        font-size: 11px;
+/* 小型スマホ */
+@media (max-width: 400px) {
+    .photos img {
+        aspect-ratio: 1 / 1.3;
     }
 }
