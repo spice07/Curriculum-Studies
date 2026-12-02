@@ -5,80 +5,121 @@
 
 body {
     margin: 0;
-    padding: 35px;
+    padding: 20px;
     font-family: Arial, "Noto Sans JP", sans-serif;
     background: #ffffff;
-    color: #000;
+    color: #0f1419;
 }
 
 /* 投稿全体 */
 .post {
-    max-width: 900px;
+    max-width: 600px;
     margin: 0 auto;
+    padding: 16px;
+    border-bottom: 1px solid #eff3f4;
 }
 
 /* プロフィール */
 .profile {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: flex-start;
+    gap: 12px;
 }
 
 .profile-icon {
-    width: 78px;
-    height: 78px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: #d0d0d0;
     flex-shrink: 0;
 }
 
 .profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-name-row {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
 }
 
 .user-name {
-    font-size: 42px;
-    line-height: 1.1;
+    font-size: 16px;
     font-weight: bold;
 }
 
-.user-id {
-    font-size: 29px;
-    color: #888;
-    font-weight: bold;
+.user-id,
+.post-time {
+    font-size: 14px;
+    color: #536471;
+}
+
+.post-menu {
+    margin-left: auto;
+    font-size: 22px;
+    color: #536471;
+    line-height: 1;
 }
 
 /* 投稿本文 */
 .post-text {
-    font-size: 25px;
-    margin: 10px 5px 13px;
+    font-size: 16px;
+    margin: 8px 0 12px 60px;
     line-height: 1.5;
+    overflow-wrap: break-word;
 }
 
 /* 写真一覧 */
 .photos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    padding: 0 15px;
+    gap: 2px;
+    margin-left: 60px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid #cfd9de;
 }
 
 .photos img {
+    display: block;
     width: 100%;
     aspect-ratio: 1 / 0.9;
     object-fit: cover;
-    border-radius: 12px;
     cursor: pointer;
-    box-shadow: 0 2px 5px #0004;
     transition: opacity 0.2s;
 }
 
 .photos img:hover {
-    opacity: 0.85;
+    opacity: 0.9;
 }
 
-/* 拡大表示用 */
+/* アクション欄 */
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0 0 60px;
+    max-width: 450px;
+    color: #536471;
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: default;
+}
+
+.action-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* 拡大表示 */
 .lightbox {
     display: none;
     position: fixed;
@@ -114,28 +155,48 @@ body {
 /* スマホ対応 */
 @media (max-width: 600px) {
     body {
-        padding: 20px 10px;
+        padding: 0;
+    }
+
+    .post {
+        padding: 12px;
     }
 
     .profile-icon {
-        width: 60px;
-        height: 60px;
+        width: 42px;
+        height: 42px;
     }
 
     .user-name {
-        font-size: 30px;
+        font-size: 14px;
     }
 
-    .user-id {
-        font-size: 20px;
+    .user-id,
+    .post-time {
+        font-size: 12px;
     }
 
     .post-text {
-        font-size: 20px;
+        margin-left: 54px;
+        font-size: 15px;
     }
 
     .photos {
-        gap: 6px;
-        padding: 0 5px;
+        margin-left: 54px;
+        gap: 2px;
+    }
+
+    .post-actions {
+        margin-left: 54px;
+        max-width: none;
+    }
+
+    .action {
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    .action-icon {
+        font-size: 17px;
     }
 }
