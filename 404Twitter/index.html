@@ -1,4 +1,17 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>架空の投稿</title>
+
+<!-- CSSファイルの読み込み -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
 <div class="post">
 
     <!-- プロフィール -->
@@ -22,11 +35,16 @@
 
     <!-- 写真 -->
     <div class="photos">
-        <img src="images/image1.JPG" alt="投稿写真1" onclick="openImage(this)">
-        <img src="images/image2.JPG" alt="投稿写真2" onclick="openImage(this)">
+        <img src="images/image1.JPG"
+             alt="投稿写真1"
+             onclick="openImage(this)">
+
+        <img src="images/image2.JPG"
+             alt="投稿写真2"
+             onclick="openImage(this)">
     </div>
 
-    <!-- アクション -->
+    <!-- アクション欄 -->
     <div class="post-actions">
 
         <div class="action">
@@ -56,3 +74,15 @@
     </div>
 
 </div>
+
+<!-- 拡大表示画面 -->
+<div class="lightbox" id="lightbox" onclick="closeImage(event)">
+    <span class="close-button" onclick="closeImage(event)">×</span>
+    <img id="largeImage" src="" alt="拡大写真">
+</div>
+
+<!-- JavaScriptファイルの読み込み -->
+<script src="script.js"></script>
+
+</body>
+</html>
