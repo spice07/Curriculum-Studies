@@ -1,0 +1,270 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    color: #111;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+}
+
+.instagram-post {
+    width: 100%;
+    max-width: 750px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ヘッダー */
+.post-header {
+    flex-shrink: 0;
+    height: 85px;
+    padding: 10px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #d0d0d0;
+    border: 1px solid #ccc;
+    flex-shrink: 0;
+}
+
+.user-name {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 38px;
+    cursor: default;
+}
+
+.menu-icon span {
+    height: 4px;
+    width: 100%;
+    background: #111;
+    border-radius: 5px;
+}
+
+/* 写真エリア */
+.photo-container {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.main-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    cursor: pointer;
+}
+
+/* 左右ボタン */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(255,255,255,0.7);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.photo-container:hover .arrow {
+    opacity: 1;
+}
+
+.arrow.left {
+    left: 12px;
+}
+
+.arrow.right {
+    right: 12px;
+}
+
+/* ドット */
+.dots {
+    flex-shrink: 0;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d5d9dc;
+}
+
+.dot.active {
+    background: #5865e9;
+}
+
+/* アクション */
+.actions {
+    flex-shrink: 0;
+    height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.action-left {
+    display: flex;
+    gap: 22px;
+}
+
+.action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: #111;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* キャプション */
+.caption {
+    flex-shrink: 0;
+    padding: 5px 25px 15px;
+    font-size: clamp(14px, 2.5vh, 21px);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.caption-user {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* 拡大表示 */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.93);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95vw;
+    max-height: 92vh;
+    object-fit: contain;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+/* 画面が小さい場合 */
+@media (max-width: 600px) {
+    .post-header {
+        height: 65px;
+        padding: 5px 15px;
+    }
+
+    .profile-icon {
+    width: 45px;
+    height: 45px;
+    }
+
+    .profile {
+        gap: 12px;
+    }
+
+    .user-name {
+        font-size: 21px;
+    }
+
+    .menu-icon {
+        width: 30px;
+        gap: 7px;
+    }
+
+    .menu-icon span {
+        height: 3px;
+    }
+
+    .dots {
+        height: 25px;
+    }
+
+    .actions {
+        height: 45px;
+        padding: 0 15px;
+    }
+
+    .action-left {
+        gap: 18px;
+    }
+
+    .actions svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .caption {
+        padding: 5px 15px 12px;
+        font-size: clamp(13px, 2.2vh, 17px);
+    }
+}

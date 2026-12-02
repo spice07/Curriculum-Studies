@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram 投稿</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="instagram-post">
+
+    <!-- ヘッダー -->
+    <header class="post-header">
+        <div class="profile">
+            <div class="profile-icon"></div>
+            <span class="user-name">ddd.gmm__</span>
+        </div>
+
+        <div class="menu-icon">
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- 写真スライド -->
+    <div class="photo-container">
+
+        <img id="main-photo"
+             src="images/photo1.jpg"
+             class="main-photo"
+             onclick="openLightbox()">
+
+        <!-- 左右の切り替え -->
+        <button class="arrow left" onclick="changePhoto(-1)">‹</button>
+        <button class="arrow right" onclick="changePhoto(1)">›</button>
+
+    </div>
+
+    <!-- ページドット -->
+    <div class="dots" id="dots"></div>
+
+    <!-- アクション（表示のみ） -->
+    <div class="actions">
+
+    <div class="action-left">
+
+        <!-- いいね -->
+        <span class="action-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+            </svg>
+        </span>
+
+        <!-- コメント -->
+        <span class="action-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-4.5A8.4 8.4 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/>
+            </svg>
+        </span>
+
+        <!-- シェア -->
+        <span class="action-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M22 2 11 13"/>
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+            </svg>
+        </span>
+
+    </div>
+
+    <!-- ブックマーク -->
+    <span class="action-icon">
+        <svg viewBox="0 0 24 24">
+            <path d="M6 3h12v18l-6-4-6 4Z"/>
+        </svg>
+    </span>
+
+    </div>
+
+    <!-- キャプション -->
+    <div class="caption">
+        <span class="caption-user">ddd.gmm__</span>
+        <span>
+            おいしかったプリン！
+            見た目がプリンぽくなくて一瞬何頼んだか忘れちゃったけど、
+            固め濃厚でだいすきだった☺
+        </span>
+    </div>
+
+</div>
+
+
+<!-- フルサイズ表示 -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <span class="close-button" onclick="closeLightbox(event)">×</span>
+    <img id="large-photo">
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
