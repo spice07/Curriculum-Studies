@@ -290,3 +290,32 @@ a.version-link {
 
     z-index: 9999;
 }
+
+
+/* ロック表示 */
+.lock-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(80, 80, 80, 0.75);
+    border: none;
+
+    cursor: pointer;
+    z-index: 5;
+}
+
+.lock-icon {
+    font-size: 55px;
+    filter: grayscale(1);
+}
+
+/* ロック解除後 */
+.lock-overlay.hidden {
+    display: none;
+}

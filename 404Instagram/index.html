@@ -32,14 +32,21 @@
     <!-- 写真スライド -->
     <div class="photo-container">
 
-        <img id="main-photo"
-             src="images/photo1.jpg"
-             class="main-photo"
-             onclick="openLightbox()">
+    <img id="main-photo"
+         src="images/photo1.jpg"
+         class="main-photo"
+         onclick="openLightbox()">
 
-        <!-- 左右の切り替え -->
-        <button class="arrow left" onclick="changePhoto(-1)">‹</button>
-        <button class="arrow right" onclick="changePhoto(1)">›</button>
+    <!-- ロック表示 -->
+    <button id="lock-overlay"
+            class="lock-overlay"
+            onclick="unlockCurrentPhoto()">
+        <span class="lock-icon">🔒</span>
+    </button>
+
+    <!-- 左右の切り替え -->
+    <button class="arrow left" onclick="changePhoto(-1)">‹</button>
+    <button class="arrow right" onclick="changePhoto(1)">›</button>
 
     </div>
 

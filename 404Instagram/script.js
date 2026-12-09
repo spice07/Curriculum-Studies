@@ -6,6 +6,11 @@ const photos = [
     "images/ヒント4元画像.jpg",
     "images/ヒント5元画像.jpg"
 ];
+// 写真ごとのロック状態
+// 1枚目だけ最初から解除済み
+let unlockedPhotos = photos.map((photo, index) => {
+    return index === 0;
+});
 
 let currentIndex = 0;
 
@@ -32,6 +37,25 @@ function changePhoto(direction) {
             photos[currentIndex];
     }
 }
+// 現在の写真のロック表示を更新
+function updateLock() {
+
+    const lockOverlay = document.getElementById("lock-overlay");
+
+    if (unlockedPhotos[currentIndex]) {
+        lockOverlay.classList.add("hidden");
+    } else {
+        lockOverlay.classList.remove("hidden");
+    }
+}
+
+// 現在の写真のロックを解除
+function unlockCurrentPhoto() {
+
+    unlockedPhotos[currentIndex] = true;
+
+    updateLock();
+}
 
 // 写真・ドットの更新
 function updatePhoto() {
@@ -55,6 +79,7 @@ function updatePhoto() {
 
         dots.appendChild(dot);
     });
+    updateLock();
 }
 
 // 初期化
@@ -63,6 +88,11 @@ updatePhoto();
 // フルサイズ表示
 function openLightbox() {
 
+    // ロック中なら拡大表示しない
+    if (!unlockedPhotos[currentIndex]) return;
+
+    // 以下は既存の処理を残す
+    
     const lightbox = document.getElementById("lightbox");
 
     document.getElementById("large-photo").src =
