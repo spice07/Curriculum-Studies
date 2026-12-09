@@ -250,34 +250,40 @@ document.addEventListener("keydown", function(event) {
 
     const lightbox = document.getElementById("lightbox");
 
-    if (!lightbox.classList.contains("active")) {
-        return;
-    }
+    // 拡大表示中
+    if (lightbox.classList.contains("active")) {
 
-    if (event.key === "ArrowRight") {
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            changeLargePhoto(1);
+        }
 
-        event.preventDefault();
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            changeLargePhoto(-1);
+        }
 
-        changeLargePhoto(1);
+        if (event.key === "Escape") {
+            event.preventDefault();
+            closeLightbox();
+        }
 
-    }
+    } else {
 
-    if (event.key === "ArrowLeft") {
+        // 通常の写真表示中
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            changePhoto(1);
+        }
 
-        event.preventDefault();
-
-        changeLargePhoto(-1);
-
-    }
-
-    if (event.key === "Escape") {
-
-        closeLightbox();
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            changePhoto(-1);
+        }
 
     }
 
 });
-
 
 /* =========================
    スマホのスワイプ操作
